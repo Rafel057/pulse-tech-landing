@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseTech — Plataforma Inteligente de Monitoramento e Automação de TI</title>
+  <meta
+    name="description"
+    content="Monitoramento 24/7, detecção preditiva com IA e automação inteligente de infraestrutura para times de TI de alta performance."
+  />
+  <meta name="theme-color" content="#05070B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--emerald"></div>
+    <div class="bg-orb bg-orb--indigo"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand" aria-label="PulseTech — Página inicial">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#brandGrad)" fill-opacity="0.16" stroke="url(#brandGrad)" stroke-width="1.5"/>
+            <path d="M5.5 12.5H8.5L10.5 7.5L13.5 16.5L15.5 12.5H18.5" stroke="url(#brandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34D399"/>
+                <stop offset="1" stop-color="#818CF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__name">Pulse<span>Tech</span></span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Navegação principal">
+        <a href="#recursos" class="nav-link">Recursos</a>
+        <a href="#metricas" class="nav-link">Resultados</a>
+        <a href="#planos" class="nav-link">Planos</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn btn--ghost btn--sm" data-open-modal data-plan="Pro">
+          Falar com Especialista
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" data-open-modal data-plan="Pro">
+          <span>Agendar Demo</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="navbar__toggle"
+        id="mobile-menu-toggle"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" aria-hidden="true">
+    <div class="mobile-drawer__header">
+      <span class="brand__name">Pulse<span>Tech</span></span>
+      <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Fechar menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__links" aria-label="Links do menu móvel">
+      <a href="#recursos" class="mobile-link">Recursos</a>
+      <a href="#metricas" class="mobile-link">Resultados</a>
+      <a href="#planos" class="mobile-link">Planos</a>
+      <a href="#faq" class="mobile-link">Perguntas Frequentes</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <button type="button" class="btn btn--primary btn--full" data-open-modal data-plan="Pro">
+        Agendar Demonstração
+      </button>
+      <p class="mobile-drawer__note">Implantação em menos de 3 minutos • Suporte 24/7 em português</p>
+    </div>
+  </aside>
+
+  <main id="conteudo-principal">
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content" data-reveal>
+          <div class="status-pill" role="status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">PulseOS 4.2</span>
+            <span class="status-pill__sep" aria-hidden="true">•</span>
+            <span>Motor Preditivo com IA Generativa</span>
+          </div>
+
+          <h1 class="hero__title">
+            Controle absoluto da sua <span class="text-gradient">infraestrutura</span> antes do incidente acontecer.
+          </h1>
+
+          <p class="hero__subtitle">
+            A PulseTech unifica observabilidade em tempo real, alertas inteligentes sem ruído e automação autônoma de rotinas para manter sua operação no ar 99,99% do tempo.
+          </p>
+
+          <div class="hero__cta-group">
+            <button type="button" class="btn btn--primary btn--lg" data-open-modal data-plan="Pro">
+              <span>Começar Teste Grátis</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#recursos" class="btn btn--glass btn--lg">
+              <span>Explorar Recursos</span>
+            </a>
+          </div>
+
+          <ul class="hero__trust-list" aria-label="Diferenciais imediatos">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6L9 17L4 12" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Setup em 3 minutos</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6L9 17L4 12" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Conformidade LGPD &amp; SOC2</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 6L9 17L4 12" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>14 dias grátis sem cartão</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Live Telemetry Dashboard Preview -->
+        <div class="hero__visual" data-reveal>
+          <div class="telemetry-card" aria-label="Prévia interativa do painel de telemetria PulseTech">
+            <div class="telemetry-card__glow" aria-hidden="true"></div>
+
+            <!-- Window Top Bar -->
+            <div class="telemetry-bar">
+              <div class="telemetry-bar__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="telemetry-bar__title mono">
+                <span class="pulse-dot pulse-dot--sm"></span>
+                <span>pulsetech.cloud/live-telemetry</span>
+              </div>
+              <span class="live-badge mono" id="live-clock">AO VIVO</span>
+            </div>
+
+            <!-- Cluster Switcher -->
+            <div class="cluster-tabs" role="tablist" aria-label="Selecionar região do cluster">
+              <button type="button" class="cluster-tab is-active" role="tab" aria-selected="true" data-cluster="br-sp">
+                BR-São Paulo
+              </button>
+              <button type="button" class="cluster-tab" role="tab" aria-selected="false" data-cluster="us-east">
+                US-East Cloud
+              </button>
+              <button type="button" class="cluster-tab" role="tab" aria-selected="false" data-cluster="eu-west">
+                EU-West Edge
+              </button>
+            </div>
+
+            <!-- Live KPI Row -->
+            <div class="telemetry-kpis">
+              <div class="kpi-box">
+                <span class="kpi-box__label">Uptime SLA</span>
+                <strong class="kpi-box__value mono text-emerald" id="kpi-uptime">99,99%</strong>
+                <span class="kpi-box__trend mono">+0,04% 30d</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-box__label">Latência P95</span>
+                <strong class="kpi-box__value mono" id="kpi-latency">18 ms</strong>
+                <span class="kpi-box__trend mono text-emerald" id="kpi-latency-delta">Ótimo</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-box__label">Auto-Heal / 24h</span>
+                <strong class="kpi-box__value mono text-indigo" id="kpi-heals">42</strong>
+                <span class="kpi-box__trend mono">0 quedas</span>
+              </div>
+            </div>
+
+            <!-- Live Animated Latency Area Chart -->
+            <div class="telemetry-chart-wrap">
+              <div class="telemetry-chart__header">
+                <span class="telemetry-chart__title">Latência da Malha Global (ms)</span>
+                <span class="telemetry-chart__meta mono" id="kpi-rps">14,8k req/s</span>
+              </div>
+              <svg
+                class="telemetry-svg"
+                id="telemetry-svg"
+                viewBox="0 0 420 124"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="Gráfico em tempo real de latência da infraestrutura"
+              >
+                <defs>
+                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+                    <stop offset="65%" stop-color="#6366F1" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#05070B" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="chartStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#34D399"/>
+                    <stop offset="55%" stop-color="#10B981"/>
+                    <stop offset="100%" stop-color="#818CF8"/>
+                  </linearGradient>
+                </defs>
+                <g class="chart-grid-lines" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4">
+                  <line x1="0" y1="24" x2="420" y2="24"/>
+                  <line x1="0" y1="62" x2="420" y2="62"/>
+                  <line x1="0" y1="100" x2="420" y2="100"/>
+                </g>
+                <path id="chart-area" fill="url(#chartFill)" d=""></path>
+                <path id="chart-line" fill="none" stroke="url(#chartStroke)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d=""></path>
+                <circle id="chart-dot" cx="412" cy="60" r="4.5" fill="#34D399" stroke="#05070B" stroke-width="2"/>
+              </svg>
+
+              <!-- 24-interval Uptime Strip -->
+              <div class="uptime-strip" id="uptime-strip" aria-label="Status operacional das últimas 24 janelas"></div>
+            </div>
+
+            <!-- Live Automation Feed -->
+            <div class="telemetry-feed" aria-live="polite">
+              <div class="telemetry-feed__header">
+                <span class="mono">EVENTOS DE AUTOMAÇÃO</span>
+                <span class="mono text-emerald">IA ATIVA</span>
+              </div>
+              <ul class="telemetry-log" id="telemetry-log">
+                <li>
+                  <span class="log-tag log-tag--emerald mono">AUTO-HEAL</span>
+                  <span class="log-msg">Cluster api-gateway-03 rebalanceado em 1,1s</span>
+                  <span class="log-time mono">agora</span>
+                </li>
+                <li>
+                  <span class="log-tag log-tag--indigo mono">IA-ALERTA</span>
+                  <span class="log-msg">Anomalia de memória isolada em db-replica-02</span>
+                  <span class="log-time mono">-14s</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logo Trust Bar -->
+    <section class="logos-strip" aria-label="Empresas que confiam na PulseTech">
+      <div class="container">
+        <p class="logos-strip__eyebrow">CONFIADA POR EQUIPES DE ENGENHARIA E SRE EM TODA A AMÉRICA LATINA</p>
+        <div class="logos-strip__grid">
+          <div class="logo-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="3" fill="currentColor"/>
+            </svg>
+            <span>NuvemPay</span>
+          </div>
+          <div class="logo-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 7L15 14L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>VeloLog</span>
+          </div>
+          <div class="logo-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="13" width="7" height="7" rx="1.5" fill="currentColor"/>
+              <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span>KoraBank</span>
+          </div>
+          <div class="logo-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 4V20M4 12H20" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>StratosData</span>
+          </div>
+          <div class="logo-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L20 19H4L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <span>AtlasCloud</span>
+          </div>
+          <div class="logo-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 12C6 8.686 8.686 6 12 6C15.314 6 18 8.686 18 12C18 15.314 15.314 18 12 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+            </svg>
+            <span>NexaMed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Features Section -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow mono">// ARQUITETURA DE OBSERVABILIDADE</span>
+          <h2 class="section-title">Tudo o que sua operação precisa em um único plano de controle.</h2>
+          <p class="section-subtitle">
+            Elimine ferramentas fragmentadas. Monitore nuvens híbridas, antecipe gargalos com IA e execute playbooks automáticos com rastreabilidade total.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Monitoramento 24/7 (Wide) -->
+          <article class="bento-card bento-card--wide spotlight-card" data-reveal>
+            <div class="bento-card__top">
+              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 12H7L10 4L14 20L17 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="bento-chip mono">LATÊNCIA SUB-SEGUNDO</span>
+            </div>
+            <h3 class="bento-card__title">Monitoramento 24/7 Multi-Região</h3>
+            <p class="bento-card__desc">
+              Colete métricas de servidores, Kubernetes, bancos de dados e APIs críticas em intervalos de 1 segundo com sondas distribuídas em 18 pontos globais.
+            </p>
+            <div class="bento-visual bento-nodes" aria-hidden="true">
+              <div class="node-pill"><span class="pulse-dot pulse-dot--sm"></span><span>GRU-01</span><strong class="mono">11ms</strong></div>
+              <div class="node-pill"><span class="pulse-dot pulse-dot--sm"></span><span>IAD-04</span><strong class="mono">24ms</strong></div>
+              <div class="node-pill"><span class="pulse-dot pulse-dot--sm"></span><span>FRA-02</span><strong class="mono">31ms</strong></div>
+              <div class="node-pill"><span class="pulse-dot pulse-dot--sm"></span><span>NRT-01</span><strong class="mono">47ms</strong></div>
+            </div>
+          </article>
+
+          <!-- Card 2: Alertas com IA -->
+          <article class="bento-card spotlight-card" data-reveal>
+            <div class="bento-card__top">
+              <div class="bento-icon bento-icon--indigo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3L14.5 8.5L20 11L14.5 13.5L12 19L9.5 13.5L4 11L9.5 8.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="bento-chip mono">-84% RUÍDO</span>
+            </div>
+            <h3 class="bento-card__title">Alertas com IA Preditiva</h3>
+            <p class="bento-card__desc">
+              Correlação automática de logs e métricas que identifica a causa raiz real e silencia falsos positivos antes de acionar o plantão.
+            </p>
+            <div class="bento-visual bento-ai-alert" aria-hidden="true">
+              <div class="ai-alert-row">
+                <span class="mono text-indigo">CAUSA RAIZ</span>
+                <span>Pool PostgreSQL 91%</span>
+              </div>
+              <div class="ai-alert-bar"><span style="width: 88%"></span></div>
+            </div>
+          </article>
+
+          <!-- Card 3: Automação de Rotinas -->
+          <article class="bento-card spotlight-card" data-reveal>
+            <div class="bento-card__top">
+              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="bento-chip mono">AUTO-HEAL</span>
+            </div>
+            <h3 class="bento-card__title">Automação de Rotinas</h3>
+            <p class="bento-card__desc">
+              Crie fluxos visuais de remediação: escale pods, limpe caches, rotacione certificados e faça rollbacks automáticos com aprovação opcional.
+            </p>
+            <div class="bento-visual bento-flow" aria-hidden="true">
+              <span class="flow-step mono">Gatilho</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-step flow-step--active mono">Playbook</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-step mono">Resolvido</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Dashboards BI (Wide) -->
+          <article class="bento-card bento-card--wide spotlight-card" data-reveal>
+            <div class="bento-card__top">
+              <div class="bento-icon bento-icon--indigo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 19H20M7 16V10M12 16V6M17 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="bento-chip mono">EXECUTIVO + SRE</span>
+            </div>
+            <h3 class="bento-card__title">Dashboards BI &amp; SLA em Tempo Real</h3>
+            <p class="bento-card__desc">
+              Traduza métricas técnicas em impacto financeiro e relatórios executivos prontos para diretoria, com exportação em PDF, CSV e links ao vivo.
+            </p>
+            <div class="bento-visual bento-bars" aria-hidden="true">
+              <div class="mini-bar" style="--h: 48%"><span>Seg</span></div>
+              <div class="mini-bar" style="--h: 64%"><span>Ter</span></div>
+              <div class="mini-bar" style="--h: 58%"><span>Qua</span></div>
+              <div class="mini-bar" style="--h: 82%"><span>Qui</span></div>
+              <div class="mini-bar mini-bar--peak" style="--h: 95%"><span>Sex</span></div>
+              <div class="mini-bar" style="--h: 74%"><span>Sáb</span></div>
+              <div class="mini-bar" style="--h: 88%"><span>Dom</span></div>
+            </div>
+          </article>
+
+          <!-- Card 5: Segurança Zero-Trust -->
+          <article class="bento-card spotlight-card" data-reveal>
+            <div class="bento-card__top">
+              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3L19 6V11.5C19 16.2 16 19.8 12 21C8 19.8 5 16.2 5 11.5V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M9.5 12L11.2 13.7L14.8 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="bento-chip mono">SOC2 • LGPD</span>
+            </div>
+            <h3 class="bento-card__title">Segurança Zero-Trust</h3>
+            <p class="bento-card__desc">
+              Criptografia AES-256 ponta a ponta, controle granular de acesso (RBAC), SSO corporativo e trilha imutável de auditoria para cada ação.
+            </p>
+          </article>
+
+          <!-- Card 6: API Aberta -->
+          <article class="bento-card spotlight-card" data-reveal>
+            <div class="bento-card__top">
+              <div class="bento-icon bento-icon--indigo" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 9L4 12L8 15M16 9L20 12L16 15M13.5 6L10.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="bento-chip mono">REST &amp; WEBHOOKS</span>
+            </div>
+            <h3 class="bento-card__title">API Aberta &amp; SDKs</h3>
+            <p class="bento-card__desc">
+              Integre em minutos com Terraform, Slack, PagerDuty, Jira, Datadog e pipelines CI/CD via API REST documentada e webhooks em tempo real.
+            </p>
+            <div class="bento-code mono" aria-hidden="true">
+              <span class="code-method">POST</span> /v4/automations/heal <span class="code-ok">200 OK</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics & Testimonials Section -->
+    <section class="section section--metrics" id="metricas">
+      <div class="container">
+        <!-- Animated Counters Strip -->
+        <div class="metrics-strip" data-reveal>
+          <div class="metric-item">
+            <div class="metric-item__value mono">
+              <span class="counter" data-target="99.99" data-decimals="2">0</span><span>%</span>
+            </div>
+            <p class="metric-item__label">Disponibilidade média mantida em produção</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-item__value mono">
+              <span>&lt;</span><span class="counter" data-target="120" data-decimals="0">0</span><span>ms</span>
+            </div>
+            <p class="metric-item__label">Tempo médio de detecção de anomalias</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-item__value mono">
+              <span class="counter" data-target="2.4" data-decimals="1">0</span><span>M+</span>
+            </div>
+            <p class="metric-item__label">Incidentes resolvidos automaticamente/mês</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-item__value mono">
+              <span class="counter" data-target="68" data-decimals="0">0</span><span>%</span>
+            </div>
+            <p class="metric-item__label">Redução média no MTTR das equipes SRE</p>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="section-header section-header--compact" data-reveal>
+          <span class="section-eyebrow mono">// IMPACTO COMPROVADO</span>
+          <h2 class="section-title">Líderes de tecnologia que transformaram sua operação.</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-card__badge mono">MTTR -72%</div>
+            <blockquote class="testimonial-card__quote">
+              “Antes da PulseTech, nossos engenheiros acordavam de madrugada por alertas duplicados. Hoje 80% das anomalias são contidas antes mesmo de afetar o checkout.”
+            </blockquote>
+            <div class="testimonial-card__author">
+              <div class="avatar avatar--emerald" aria-hidden="true">MR</div>
+              <div>
+                <strong>Marina Rezende</strong>
+                <span>VP de Engenharia • NuvemPay</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-card__badge mono">ROI EM 21 DIAS</div>
+            <blockquote class="testimonial-card__quote">
+              “A visibilidade executiva dos dashboards de BI mudou nossas reuniões de diretoria. Unificamos AWS, clusters on-premise e APIs bancárias numa interface impecável.”
+            </blockquote>
+            <div class="testimonial-card__author">
+              <div class="avatar avatar--indigo" aria-hidden="true">TC</div>
+              <div>
+                <strong>Thiago Camargo</strong>
+                <span>Head de Infraestrutura • KoraBank</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal>
+            <div class="testimonial-card__badge mono">99,995% SLA</div>
+            <blockquote class="testimonial-card__quote">
+              “A implantação levou literalmente cinco minutos com nosso Terraform. A automação de rotinas economiza mais de 140 horas mensais do nosso time de DevOps.”
+            </blockquote>
+            <div class="testimonial-card__author">
+              <div class="avatar avatar--teal" aria-hidden="true">LF</div>
+              <div>
+                <strong>Larissa Fontes</strong>
+                <span>Principal SRE • VeloLog</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pricing Section -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow mono">// PLANOS TRANSPARENTES</span>
+          <h2 class="section-title">Escale sua observabilidade sem surpresas na fatura.</h2>
+          <p class="section-subtitle">
+            Todos os planos incluem 14 dias de teste gratuito, onboarding guiado e cancelamento a qualquer momento.
+          </p>
+
+          <!-- Monthly / Annual Toggle -->
+          <div class="billing-toggle" role="group" aria-label="Ciclo de cobrança">
+            <button type="button" class="billing-toggle__label is-active" id="label-monthly" data-billing="monthly">
+              Mensal
+            </button>
+            <button
+              type="button"
+              class="switch"
+              id="billing-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Alternar entre cobrança mensal e anual com 20% de desconto"
+            >
+              <span class="switch__thumb"></span>
+            </button>
+            <button type="button" class="billing-toggle__label" id="label-annual" data-billing="annual">
+              Anual
+              <span class="discount-pill mono">-20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <article class="pricing-card" data-reveal>
+            <div class="pricing-card__head">
+              <h3 class="pricing-card__tier">Starter</h3>
+              <p class="pricing-card__desc">Ideal para startups e times enxutos que precisam de estabilidade imediata.</p>
+            </div>
+            <div class="pricing-card__price">
+              <span class="currency">R$</span>
+              <strong class="price-amount mono" data-monthly="290" data-annual="232">290</strong>
+              <span class="price-period">/mês</span>
+            </div>
+            <p class="pricing-card__billing-note mono" data-savings-note="Economize R$ 696/ano no plano anual">
+              Cobrança mensal sem fidelidade
+            </p>
+            <ul class="pricing-features">
+              <li>Até 25 hosts e 50 endpoints monitorados</li>
+              <li>Intervalo de coleta de 10 segundos</li>
+              <li>Alertas inteligentes via Slack, Teams e E-mail</li>
+              <li>5 playbooks de automação ativos</li>
+              <li>Retenção de logs por 15 dias</li>
+            </ul>
+            <button type="button" class="btn btn--glass btn--full" data-open-modal data-plan="Starter">
+              Começar com Starter
+            </button>
+          </article>
+
+          <!-- Pro (Highlighted) -->
+          <article class="pricing-card pricing-card--featured" data-reveal>
+            <div class="featured-ribbon mono">MAIS POPULAR</div>
+            <div class="pricing-card__head">
+              <h3 class="pricing-card__tier">Pro</h3>
+              <p class="pricing-card__desc">O favorito de times SRE e operações em crescimento acelerado.</p>
+            </div>
+            <div class="pricing-card__price">
+              <span class="currency">R$</span>
+              <strong class="price-amount mono" data-monthly="790" data-annual="632">790</strong>
+              <span class="price-period">/mês</span>
+            </div>
+            <p class="pricing-card__billing-note mono" data-savings-note="Economize R$ 1.896/ano no plano anual">
+              Cobrança mensal sem fidelidade
+            </p>
+            <ul class="pricing-features">
+              <li>Até 150 hosts e endpoints ilimitados</li>
+              <li>Monitoramento em tempo real (1 segundo)</li>
+              <li>Detecção preditiva com IA e correlação de causa raiz</li>
+              <li>Automações Auto-Heal ilimitadas</li>
+              <li>Dashboards BI executivos + retenção de 90 dias</li>
+              <li>Suporte prioritário 24/7 em português</li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--full" data-open-modal data-plan="Pro">
+              Testar Plano Pro Grátis
+            </button>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="pricing-card" data-reveal>
+            <div class="pricing-card__head">
+              <h3 class="pricing-card__tier">Enterprise</h3>
+              <p class="pricing-card__desc">Arquitetura dedicada, governança Zero-Trust e SLA contratual sob medida.</p>
+            </div>
+            <div class="pricing-card__price">
+              <span class="currency">R$</span>
+              <strong class="price-amount mono" data-monthly="1890" data-annual="1512">1.890</strong>
+              <span class="price-period">/mês</span>
+            </div>
+            <p class="pricing-card__billing-note mono" data-savings-note="Economize R$ 4.536/ano no plano anual">
+              A partir de • Cobrança mensal
+            </p>
+            <ul class="pricing-features">
+              <li>Hosts, clusters e regiões ilimitados</li>
+              <li>SSO SAML 2.0, RBAC avançado e auditoria LGPD</li>
+              <li>Instância dedicada ou implantação VPC privada</li>
+              <li>API sem limites de taxa + integrações customizadas</li>
+              <li>Retenção de 1 ano + Engenheiro de Conta dedicado</li>
+            </ul>
+            <button type="button" class="btn btn--glass btn--full" data-open-modal data-plan="Enterprise">
+              Solicitar Proposta Enterprise
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow mono">// PERGUNTAS FREQUENTES</span>
+          <h2 class="section-title">Respostas diretas para sua equipe técnica.</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item">
+            <h3 class="faq-item__heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="true"
+                aria-controls="faq-panel-1"
+                id="faq-btn-1"
+              >
+                <span>Quanto tempo leva para integrar a PulseTech à nossa infraestrutura?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel is-open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel__inner">
+                <p>
+                  A instalação do nosso agente leve leva menos de 3 minutos via Helm Chart, Docker, script Linux/Windows ou provedor oficial do Terraform. Assim que conectado, a plataforma descobre automaticamente serviços, bancos de dados e dependências sem exigir reinicializações.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-item__heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+                id="faq-btn-2"
+              >
+                <span>Como funciona a detecção preditiva de incidentes com Inteligência Artificial?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel__inner">
+                <p>
+                  Nosso motor aprende os padrões sazonais do seu tráfego, consumo de CPU, memória e latência de queries. Em vez de depender apenas de limites estáticos, a IA identifica desvios anômalos com antecedência, agrupa alertas relacionados e aponta o serviço exato responsável pela degradação.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-item__heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+                id="faq-btn-3"
+              >
+                <span>A plataforma atende aos requisitos da LGPD e padrões de segurança Zero-Trust?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel__inner">
+                <p>
+                  Sim. Toda telemetria trafega criptografada via TLS 1.3 e é armazenada em repouso com AES-256 em data centers certificados SOC2 Type II e ISO 27001, com opção de residência de dados no Brasil (região São Paulo) e mascaramento automático de dados sensíveis (PII).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-item__heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+                id="faq-btn-4"
+              >
+                <span>Posso automatizar correções sem perder o controle das aprovações?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel__inner">
+                <p>
+                  Totalmente. Cada playbook pode operar em modo 100% autônomo (para ações seguras como limpeza de cache ou escalonamento horizontal) ou em modo assistido, enviando um botão de aprovação de 1 clique no Slack ou Microsoft Teams antes da execução.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-item__heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-5"
+                id="faq-btn-5"
+              >
+                <span>Quais ferramentas e provedores de nuvem possuem integração nativa?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel__inner">
+                <p>
+                  Contamos com mais de 120 integrações nativas, incluindo AWS, Google Cloud, Azure, Kubernetes, Docker, PostgreSQL, Redis, Cloudflare, GitHub Actions, Jira, Slack, PagerDuty e OpenTelemetry — além da nossa API REST aberta para cenários proprietários.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final High-Conversion CTA -->
+    <section class="section section--cta">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <div class="cta-banner__glow" aria-hidden="true"></div>
+          <span class="section-eyebrow mono">// PRONTO PARA O PRÓXIMO NÍVEL?</span>
+          <h2 class="cta-banner__title">Transforme alertas em tranquilidade operacional hoje mesmo.</h2>
+          <p class="cta-banner__subtitle">
+            Agende uma demonstração personalizada de 20 minutos com nossos arquitetos de soluções ou ative seu ambiente de teste gratuito agora.
+          </p>
+          <div class="cta-banner__actions">
+            <button type="button" class="btn btn--primary btn--lg" data-open-modal data-plan="Pro">
+              <span>Solicitar Demonstração Ao Vivo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#planos" class="btn btn--glass btn--lg">Comparar Planos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand">
+          <span class="brand__name">Pulse<span>Tech</span></span>
+        </a>
+        <p class="footer__desc">
+          Plataforma inteligente de monitoramento, observabilidade e automação de TI construída para operações que não podem parar.
+        </p>
+        <div class="system-status mono">
+          <span class="pulse-dot pulse-dot--sm" aria-hidden="true"></span>
+          <span>Todos os sistemas operacionais • 99,99%</span>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#recursos">Monitoramento 24/7</a></li>
+          <li><a href="#recursos">Alertas com IA</a></li>
+          <li><a href="#recursos">Automação Auto-Heal</a></li>
+          <li><a href="#recursos">API &amp; Integrações</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#metricas">Casos de Sucesso</a></li>
+          <li><a href="#planos">Planos e Preços</a></li>
+          <li><a href="#faq">Segurança e LGPD</a></li>
+          <li><button type="button" class="footer-link-btn" data-open-modal data-plan="Enterprise">Contato Comercial</button></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#faq">Central de Ajuda</a></li>
+          <li><a href="#inicio">Status em Tempo Real</a></li>
+          <li><button type="button" class="footer-link-btn" data-open-modal data-plan="Pro">Agendar Onboarding</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="current-year">2026</span> PulseTech Tecnologia Ltda. Todos os direitos reservados.</p>
+      <p class="mono">São Paulo, Brasil • ISO 27001 • SOC2 Type II</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Demo Request Modal -->
+  <div
+    class="modal-overlay"
+    id="demo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="modal-card" role="document">
+      <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Fechar janela de demonstração">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Form View -->
+      <div id="modal-form-view">
+        <span class="section-eyebrow mono">// DEMONSTRAÇÃO PERSONALIZADA</span>
+        <h2 class="modal-title" id="modal-title">Veja a PulseTech na sua infraestrutura</h2>
+        <p class="modal-subtitle">
+          Preencha seus dados para liberar 14 dias gratuitos ou agendar uma sessão técnica com nossa equipe.
+        </p>
+
+        <form id="demo-form" class="demo-form" novalidate>
+          <div class="form-group">
+            <label for="lead-name">Nome completo</label>
+            <input
+              type="text"
+              id="lead-name"
+              name="name"
+              placeholder="Ex.: Rafael Oliveira"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" id="error-name" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-email">E-mail corporativo</label>
+            <input
+              type="email"
+              id="lead-email"
+              name="email"
+              placeholder="voce@suaempresa.com.br"
+              autocomplete="email"
+              required
+            />
+            <span class="field-error" id="error-email" role="alert"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lead-company">Empresa</label>
+              <input
+                type="text"
+                id="lead-company"
+                name="company"
+                placeholder="Nome da empresa"
+                autocomplete="organization"
+                required
+              />
+              <span class="field-error" id="error-company" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="lead-plan">Plano de interesse</label>
+              <select id="lead-plan" name="plan">
+                <option value="Starter">Starter</option>
+                <option value="Pro" selected>Pro (Mais Popular)</option>
+                <option value="Enterprise">Enterprise</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-scale">Volume aproximado de servidores / serviços</label>
+            <select id="lead-scale" name="scale">
+              <option value="1-25">1 a 25 hosts</option>
+              <option value="26-150" selected>26 a 150 hosts</option>
+              <option value="151-500">151 a 500 hosts</option>
+              <option value="500+">Mais de 500 hosts (Multi-Cloud)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full btn--lg">
+            <span>Confirmar Solicitação</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="form-privacy">
+            Seus dados são protegidos conforme a LGPD. Sem spam, cancelamento livre.
+          </p>
+        </form>
+      </div>
+
+      <!-- Instant Confirmation View -->
+      <div id="modal-success-view" class="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17L4 12" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="section-eyebrow mono">// SOLICITAÇÃO CONFIRMADA</span>
+        <h3 class="modal-title">Tudo pronto, <span id="success-name"></span>!</h3>
+        <p class="modal-subtitle">
+          Enviamos o link de acesso imediato e os horários disponíveis para <strong id="success-email"></strong>.
+        </p>
+        <div class="success-summary mono">
+          <div><span>Protocolo:</span> <strong id="success-protocol">PT-84920</strong></div>
+          <div><span>Empresa:</span> <strong id="success-company"></strong></div>
+          <div><span>Plano:</span> <strong id="success-plan"></strong></div>
+        </div>
+        <button type="button" class="btn btn--primary btn--full" id="modal-done-btn">
+          Voltar para a página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
