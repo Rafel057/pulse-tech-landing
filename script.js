@@ -1,6 +1,67 @@
 (() => {
   "use strict";
 
+  const THEME_STORAGE_KEY = "pulse_theme_v2";
+  const THEME_COLORS = {
+    dark: "#0E0F11",
+    light: "#FAF9F6"
+  };
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+    return "dark";
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+  }
+
+  function initThemeToggle() {
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeColorMeta = document.getElementById("meta-theme-color");
+
+    function applyTheme(theme, persist) {
+      const nextTheme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", THEME_COLORS[nextTheme]);
+      }
+
+      if (toggleBtn) {
+        const isDark = nextTheme === "dark";
+        toggleBtn.setAttribute(
+          "aria-label",
+          isDark ? "Ativar tema claro" : "Ativar tema escuro"
+        );
+        toggleBtn.setAttribute("aria-pressed", String(!isDark));
+      }
+
+      if (persist) {
+        saveTheme(nextTheme);
+      }
+    }
+
+    applyTheme(getSavedTheme(), false);
+
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+  }
+
   const REGION_DATA = {
     "sa-east": {
       probeLabel: "Sonda: sa-east-1 (São Paulo)",
@@ -427,6 +488,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     initStatusPanel();
     initBillingToggle();
     initFaqAccordion();

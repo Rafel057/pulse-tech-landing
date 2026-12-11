@@ -1,22 +1,91 @@
 /* ==========================================================================
-   Pulse — Swiss / Editorial Light Design System
+   Pulse — Matte Editorial Dark (Default) & Swiss Light Design System
    ========================================================================== */
 
-:root {
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0E0F11;
+  --surface: #15171B;
+  --surface-elevated: #1C1F26;
+  --surface-muted: #181B20;
+  --ink: #F3F4F6;
+  --ink-secondary: #D1D5DB;
+  --muted: #9CA3AF;
+  --subtle: #828A96;
+  --placeholder: #5C6370;
+  --border: #262930;
+  --border-strong: #323640;
+  --border-hover: #4B5160;
+
+  --btn-primary-bg: #F3F4F6;
+  --btn-primary-ink: #0E0F11;
+  --btn-primary-hover: #E2E5EA;
+
+  --accent: #22C55E;
+  --accent-btn-bg: #16A34A;
+  --accent-btn-hover: #15803D;
+  --accent-btn-ink: #FFFFFF;
+  --accent-tint: rgba(34, 197, 94, 0.10);
+  --accent-border: rgba(34, 197, 94, 0.28);
+
+  --billing-discount-active-bg: rgba(14, 15, 17, 0.12);
+  --billing-discount-active-ink: #0E0F11;
+
+  --region-active-bg: #1C1F26;
+  --region-active-border: #323640;
+
+  --dark-bg: #121418;
+  --dark-surface: #181B20;
+  --dark-ink: #F3F4F6;
+  --dark-muted: #9CA3AF;
+  --dark-border: #262930;
+
+  --danger: #F87171;
+  --danger-tint: rgba(248, 113, 113, 0.10);
+  --backdrop: rgba(4, 5, 7, 0.72);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --container: 1160px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
   --bg: #FAF9F6;
   --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
   --surface-muted: #F4F3EF;
   --ink: #111111;
   --ink-secondary: #292524;
   --muted: #57534E;
   --subtle: #78716C;
+  --placeholder: #A8A29E;
   --border: #E7E5E4;
   --border-strong: #D6D3D1;
+  --border-hover: #111111;
+
+  --btn-primary-bg: #111111;
+  --btn-primary-ink: #FFFFFF;
+  --btn-primary-hover: #292524;
 
   --accent: #14532D;
-  --accent-hover: #166534;
+  --accent-btn-bg: #14532D;
+  --accent-btn-hover: #166534;
+  --accent-btn-ink: #FFFFFF;
   --accent-tint: #F0FDF4;
   --accent-border: #BBF7D0;
+
+  --billing-discount-active-bg: rgba(255, 255, 255, 0.16);
+  --billing-discount-active-ink: #FFFFFF;
+
+  --region-active-bg: #FFFFFF;
+  --region-active-border: #E7E5E4;
 
   --dark-bg: #141413;
   --dark-surface: #1C1B1A;
@@ -26,13 +95,7 @@
 
   --danger: #991B1B;
   --danger-tint: #FEF2F2;
-
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --container: 1160px;
+  --backdrop: rgba(17, 17, 17, 0.48);
 }
 
 *,
@@ -98,8 +161,8 @@ button {
   top: 0;
   z-index: 1000;
   padding: 10px 16px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
   font-size: 14px;
   font-weight: 500;
 }
@@ -155,25 +218,25 @@ button {
 }
 
 .btn--primary {
-  background-color: var(--ink);
-  color: var(--surface);
-  border-color: var(--ink);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-bg);
 }
 
 .btn--primary:hover {
-  background-color: #292524;
-  border-color: #292524;
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
 }
 
 .btn--accent {
-  background-color: var(--accent);
-  color: var(--surface);
-  border-color: var(--accent);
+  background-color: var(--accent-btn-bg);
+  color: var(--accent-btn-ink);
+  border-color: var(--accent-btn-bg);
 }
 
 .btn--accent:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background-color: var(--accent-btn-hover);
+  border-color: var(--accent-btn-hover);
 }
 
 .btn--outline {
@@ -184,7 +247,7 @@ button {
 
 .btn--outline:hover {
   background-color: var(--surface-muted);
-  border-color: var(--ink);
+  border-color: var(--border-hover);
 }
 
 .btn--ghost {
@@ -230,6 +293,10 @@ button {
   flex-shrink: 0;
 }
 
+.brand-mark__pulse {
+  stroke: var(--accent);
+}
+
 .brand-name {
   font-size: 16px;
   font-weight: 700;
@@ -251,6 +318,50 @@ button {
 
 .nav-link:hover {
   color: var(--ink);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background-color: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.theme-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+:root .theme-icon--moon,
+[data-theme="dark"] .theme-icon--moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon--sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon--moon {
+  display: block;
 }
 
 .header-actions {
@@ -433,13 +544,13 @@ button {
 
 .region-btn {
   padding: 5px 10px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 2px;
   background: transparent;
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .region-btn:hover {
@@ -447,9 +558,9 @@ button {
 }
 
 .region-btn.is-active {
-  background-color: var(--surface);
+  background-color: var(--region-active-bg);
   color: var(--ink);
-  box-shadow: 0 0 0 1px var(--border);
+  border-color: var(--region-active-border);
 }
 
 .status-table-wrap {
@@ -806,8 +917,8 @@ button {
 }
 
 .billing-btn.is-active {
-  background-color: var(--ink);
-  color: var(--surface);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
 }
 
 .billing-discount {
@@ -821,8 +932,8 @@ button {
 }
 
 .billing-btn.is-active .billing-discount {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: var(--surface);
+  background-color: var(--billing-discount-active-bg);
+  color: var(--billing-discount-active-ink);
 }
 
 .pricing-grid {
@@ -841,7 +952,17 @@ button {
 }
 
 .plan-card--featured {
-  box-shadow: inset 0 3px 0 0 var(--accent);
+  position: relative;
+}
+
+.plan-card--featured::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
 }
 
 .plan-card__head {
@@ -1163,7 +1284,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background-color: rgba(17, 17, 17, 0.48);
+  background-color: var(--backdrop);
 }
 
 .modal-backdrop[hidden] {
@@ -1265,7 +1386,12 @@ button {
 }
 
 .form-input::placeholder {
-  color: #A8A29E;
+  color: var(--placeholder);
+}
+
+.form-select option {
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 .form-input:focus {
@@ -1383,6 +1509,15 @@ button {
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
   }
 
   .hero {
